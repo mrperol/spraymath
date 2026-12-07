@@ -44,7 +44,7 @@ header p{margin:6px 0 0;color:var(--mute);max-width:62ch}
 </div></header>
 
 <style>
-.work{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
+.work{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:860px){.work{grid-template-columns:minmax(0,1fr)}}
 .stage{background:var(--wall);border-radius:16px;padding:14px;position:relative;border:2px dashed transparent;transition:border-color .2s}
 .stage.drag{border-color:var(--acc)}
@@ -108,7 +108,7 @@ header p{margin:6px 0 0;color:var(--mute);max-width:62ch}
       </div>
     </div>
     <div class="chips" id="chipsBox" hidden><span class="hint">Picked colours</span><div class="chiprow" id="chips"></div></div>
-    <div class="krow"><span>Colours in design</span><div class="kwin"><div class="knum" id="knum" role="radiogroup" aria-label="Colours in design. Swipe or scroll to change"></div></div><input type="hidden" id="k" value="8"><button class="go" id="go" disabled>Auto Pick</button></div>
+    <div class="krow"><span>Colours in design</span><div class="kp"><button class="ka" id="kL" aria-label="Fewer colours">‹</button><div class="kwin"><div class="knum" id="knum" role="radiogroup" aria-label="Colours in design. Swipe or scroll to change"></div></div><button class="ka" id="kR" aria-label="More colours">›</button></div><input type="hidden" id="k" value="8"><button class="go" id="go" disabled>Auto Pick</button></div>
     <div class="bar">
       <div class="seg" role="group" aria-label="View">
         <button id="vO" aria-pressed="true">Original</button>
@@ -147,7 +147,7 @@ h2{font-size:clamp(22px,3vw,30px);margin-bottom:12px}
 .cvwrap{position:relative;display:inline-block;line-height:0;max-width:100%}
 .loupe{position:absolute;width:54px;height:54px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #111,0 8px 18px #0006;transform:translate(-50%,-50%) scale(var(--iz,1)) translateY(-45px);pointer-events:none;z-index:5}
 .loupe::after{content:"";position:absolute;left:50%;bottom:-16px;width:2px;height:12px;background:#111;transform:translateX(-50%)}
-.pin{position:absolute;width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #111,0 4px 10px #0007;transform:translate(-50%,-50%) scale(var(--iz,1));cursor:grab;touch-action:none;z-index:3;animation:pinin .25s ease-out}
+.pin{position:absolute;width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:transparent!important;box-shadow:0 0 0 2px #111,inset 0 0 0 2px #111,0 4px 10px #0005;transform:translate(-50%,-50%) scale(var(--iz,1));cursor:grab;touch-action:none;z-index:3;animation:pinin .25s ease-out}
 .pin.dragging{cursor:grabbing;box-shadow:0 0 0 2px #111,0 10px 22px #0009}
 .pin::before,.pin::after{content:"";position:absolute;background:#111;left:50%;top:50%;transform:translate(-50%,-50%)}
 .pin::before{width:44px;height:2px}.pin::after{width:2px;height:44px}
@@ -173,7 +173,7 @@ h2{font-size:clamp(22px,3vw,30px);margin-bottom:12px}
 .g{background:#1f9e5a;color:#fff}.o{background:#ffc93d;color:#151515}.r{background:#cf3f33;color:#fff}
 .pri{background:var(--acc);color:#fff;border-color:var(--acc)}
 body{touch-action:manipulation}
-.cvwrap{transform-origin:50% 50%;will-change:transform}
+.cvwrap{transform-origin:50% 50%}
 .cvbox.zoomed{touch-action:none;cursor:grab}
 .zbar{margin-left:auto;display:flex;gap:2px;background:#151515;border-radius:99px;padding:3px}
 .zbar button{min-height:34px;min-width:34px;padding:0 8px;border:0;border-radius:99px;background:transparent;color:#fff;font-size:18px;line-height:1}
@@ -202,15 +202,17 @@ body{touch-action:manipulation}
 .knum{position:relative;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:2px}
 .knum::-webkit-scrollbar{display:none}
 .knum span{flex:none;width:40px;height:40px;display:grid;place-items:center;scroll-snap-align:center;font-family:Bungee,Impact,sans-serif;font-size:18px}
-.krow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;margin-top:12px;background:var(--card);border-radius:99px;padding:3px 4px 3px 14px;border:1px solid var(--line)}
+.krow{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:10px;margin-top:12px;background:var(--card);border-radius:99px;padding:3px 4px 3px 14px;border:1px solid var(--line)}
 .krow>span{font-size:14px;font-weight:700;white-space:nowrap}
-.kwin{--kw:32px;position:relative;width:calc(var(--kw)*5)}
+.kwin{--kw:32px;position:relative;width:calc(var(--kw)*3)}
 .kwin::before{content:"";position:absolute;left:50%;top:50%;width:var(--kw);height:var(--kw);transform:translate(-50%,-50%);border-radius:50%;background:var(--acc);pointer-events:none}
-.krow .knum{width:100%;gap:0;padding:0 calc(var(--kw)*2);cursor:ew-resize;position:relative;mask-image:linear-gradient(90deg,#0003,#000 35%,#000 65%,#0003)}
+.krow .knum{width:100%;gap:0;padding:0 var(--kw);cursor:ew-resize;position:relative;mask-image:linear-gradient(90deg,#0004,#000 45%,#000 55%,#0004)}
 .krow .knum span{width:var(--kw);height:var(--kw);color:var(--ink);opacity:.45;cursor:pointer;transition:opacity .15s}
 .krow .knum span[aria-checked=true]{color:#fff;opacity:1}
 .krow .knum:focus-visible{outline:3px solid var(--ink)}
-.krow .go{min-height:40px;border-radius:99px;padding:0 18px}
+.kp{display:flex;align-items:center;gap:2px}
+.ka{min-height:30px;width:26px;padding:0;border:0;background:transparent;font-size:22px;line-height:1;color:var(--ink);border-radius:8px}.ka:hover{background:var(--bg)}.ka:disabled{opacity:.25}
+.krow .go{min-height:40px;border-radius:99px;padding:0 18px;justify-self:end;white-space:nowrap}
 
 #go.pink{background:var(--acc);border-color:var(--acc);color:#fff}
 #count.loading{opacity:1!important;cursor:progress}
@@ -223,7 +225,9 @@ body{touch-action:manipulation}
 #undo,#redo{display:inline-flex;align-items:center;gap:6px;padding:0 12px}#undo:disabled,#redo:disabled{opacity:.35}
 .apin{touch-action:none;opacity:.88;transition:opacity .15s}.apin:hover,.apin:focus-visible,.apin.dragging{opacity:1}.apin.dragging{transform:translate(-50%,-50%) scale(calc(1.3*var(--iz,1)));z-index:4;cursor:grabbing}
 .big{margin-top:6px!important;padding-top:12px!important;border-top:2px solid var(--line)!important}
-@media(max-width:860px){.panel{order:-1}}
+.panel{order:-1}
+@media(min-width:861px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}.steps li{border-bottom:0;padding:4px 0}.steps li+li{border-left:1px solid var(--line);padding-left:20px}
+ .panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;align-items:center}.panel>.steps,.panel>#basis{grid-column:1/-1}.panel #bigBox{grid-column:1/-1}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .tdel{width:52px;text-align:right}
 .del{min-height:40px;width:40px;padding:0;display:inline-grid;place-items:center;border:1px solid var(--line);color:var(--mute);background:transparent}
@@ -367,7 +371,7 @@ summary h2::after{content:" ▾";font-size:.6em;color:var(--mute)}details:not([o
  .chips{margin-top:10px}.chips .hint{display:none}
  .chiprow{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
  .chip{flex:none;min-height:36px;font-size:12px}.chip .dd{width:34px;height:26px}
- .bar{gap:6px;margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto}.krow>span{font-size:13px;white-space:normal;line-height:1.15}.kwin{--kw:28px}.knum span{font-size:14px!important}.krow{padding-left:12px;gap:6px}.krow .go{padding:0 12px;font-size:14px}.step5{margin-top:10px}#undo,#redo{padding:0 10px}.bar .go{font-size:14px;padding:0 10px}#clearAll{padding:0 12px;font-size:14px}.kbar{margin-top:8px}.seg{display:flex}.seg button{flex:1;padding:0 8px;font-size:14px}
+ .bar{gap:6px;margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto}.krow>span{font-size:13px;white-space:normal;line-height:1.15}.kwin{--kw:28px}.knum span{font-size:14px!important}.krow{padding-left:12px;gap:4px}.ka{width:22px}.krow .go{padding:0 12px;font-size:14px}.step5{margin-top:10px}#undo,#redo{padding:0 10px}.bar .go{font-size:14px;padding:0 10px}#clearAll{padding:0 12px;font-size:14px}.kbar{margin-top:8px}.seg{display:flex}.seg button{flex:1;padding:0 8px;font-size:14px}
  .filebtn{padding:0 10px;font-size:14px}
  #srcNote{display:none}
  .panel{padding:12px;border-radius:12px}
@@ -537,8 +541,9 @@ let orig=null,clusters=[],totalPx=1,bg=null,view='o',pickLab=lab('#d41f8c'),pick
 const KWf=()=>$('knum').firstElementChild?.offsetWidth||40;
 function kDraw(){const v=+$('k').value,k=$('knum');k.innerHTML=Array.from({length:15},(_,j)=>j+2).map(i=>`<span role="radio" aria-checked="${i===v}" data-v="${i}">${i}</span>`).join('');
   k.style.scrollBehavior='auto';k.scrollLeft=(v-2)*KWf();k.style.scrollBehavior=''}
-function setK(v,scroll=true){v=Math.max(2,Math.min(16,v));$('k').value=v;$('knum').querySelectorAll('span').forEach(e=>e.setAttribute('aria-checked',+e.dataset.v===v));if(scroll)$('knum').scrollTo({left:(v-2)*KWf(),behavior:'smooth'})}
+function setK(v,scroll=true){v=Math.max(2,Math.min(16,v));$('k').value=v;$('kL').disabled=v<=2;$('kR').disabled=v>=16;$('knum').querySelectorAll('span').forEach(e=>e.setAttribute('aria-checked',+e.dataset.v===v));if(scroll)$('knum').scrollTo({left:(v-2)*KWf(),behavior:'smooth'})}
 kDraw();
+$('kL').onclick=()=>setK(+$('k').value-1);$('kR').onclick=()=>setK(+$('k').value+1);
 {const k=$('knum');let t;k.addEventListener('scroll',()=>{clearTimeout(t);const lv=Math.round(k.scrollLeft/KWf())+2;k.querySelectorAll('span').forEach(e=>e.setAttribute('aria-checked',+e.dataset.v===lv));t=setTimeout(()=>setK(lv,false),80)});
  k.addEventListener('click',e=>{const sp=e.target.closest('span');if(sp)setK(+sp.dataset.v)});
  k.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<Math.abs(e.deltaX))return;e.preventDefault();setK(+$('k').value+(e.deltaY>0?1:-1))},{passive:false});
@@ -577,7 +582,14 @@ function run(){if(!orig)return;gone=[];if(edit&&edit.t==='a')endEdit();
   const join=(a,b)=>{const t=a.n+b.n;return{lab:a.lab.map((v,i)=>(v*a.n+b.lab[i]*b.n)/t),n:t,rgb:a.rgb.map((v,i)=>v+b.rgb[i]),rep:a.n>=b.n?a.rep:b.rep}};
   // fold specks (<0.1%) into nearest group, then merge the closest colours until k remain — keeps small but distinct colours like red
   const tiny=n*0.001;for(let x=G.length-1;x>=0&&G.length>k;x--){if(G[x].n<tiny){let bi=-1,bd=Infinity;G.forEach((g,y)=>{if(y!==x&&g.n>=tiny){const q=dE(g.lab,G[x].lab);if(q<bd){bd=q;bi=y}}});if(bi>=0){G[bi]=join(G[bi],G[x]);G.splice(x,1)}}}
-  while(G.length>k){let ba=0,bb=1,bd=Infinity;for(let a=0;a<G.length;a++)for(let b=a+1;b<G.length;b++){const q=dE(G[a].lab,G[b].lab);if(q<bd){bd=q;ba=a;bb=b}}G[ba]=join(G[ba],G[bb]);G.splice(bb,1)}
+  // pick k colours that are as far apart as possible (largest first, then the most different, weighted lightly by size), then fold the rest into their nearest pick
+  // blends (anti-aliased edges between two picked colours) sit on the line between them, so distance to those lines counts too
+  const segD=(p,a,b)=>{const ab=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],ap=[p[0]-a[0],p[1]-a[1],p[2]-a[2]],L2=ab[0]**2+ab[1]**2+ab[2]**2;const t=L2?Math.max(0,Math.min(1,(ap[0]*ab[0]+ap[1]*ab[1]+ap[2]*ab[2])/L2)):0;return Math.hypot(ap[0]-t*ab[0],ap[1]-t*ab[1],ap[2]-t*ab[2])};
+  if(G.length>k){const N=n,sel=[G.reduce((m,g,i)=>g.n>G[m].n?i:m,0)];
+    while(sel.length<k){let bi=-1,bs=-1;G.forEach((g,i)=>{if(sel.includes(i))return;let md=Math.min(...sel.map(j=>dE(g.lab,G[j].lab)));for(let x=0;x<sel.length;x++)for(let y=x+1;y<sel.length;y++)md=Math.min(md,segD(g.lab,G[sel[x]].lab,G[sel[y]].lab));const sc=md*Math.pow(g.n/N,0.1);if(sc>bs){bs=sc;bi=i}});if(bi<0)break;sel.push(bi)}
+    const S=sel.map(i=>({...G[i],rgb:G[i].rgb.slice()})),core=sel.map(i=>G[i].lab);
+    G.forEach((g,i)=>{if(sel.includes(i))return;let bj=0,bd=Infinity;core.forEach((c,j)=>{const q=dE(g.lab,c);if(q<bd){bd=q;bj=j}});const t=S[bj];S[bj]={...join(t,g),lab:t.lab,rep:t.rep}});
+    G=S}
   clusters=G.map(g=>({lab:g.lab,n:g.n,pos:{x:(g.rep[1]%w+.5)/w,y:(Math.floor(g.rep[1]/w)+.5)/h},hex:r2h(g.rgb.map(v=>v/g.n))}));
   remap();}
 
@@ -651,7 +663,7 @@ $('vO').onclick=()=>setView('o');$('vB').onclick=()=>setView('b');
 let selPi=0,pinPos=null,edit=null;
 function showPick(hex,pos,open=true,anim=true){pickHex=hex;pickLab=lab(hex);$('pickSw').style.background=hex;$('pickSw').style.color=inkOn(hex);$('pickHex').textContent=hex.toUpperCase();$('pickIn').value=hex;if(document.activeElement!==$('hexIn'))$('hexIn').value=hex.toUpperCase();
   if(pos){pinPos=pos;const pn=$('pin');pn.hidden=false;pn.style.left=pos.x*100+'%';pn.style.top=pos.y*100+'%';if(anim){pn.style.animation='none';void pn.offsetWidth;pn.style.animation=''}}
-  $('pin').style.background=hex;const nn=nearest(pickLab,3);selPi=nn[0].p.i;nearCards(nn);if(open)$('pop').hidden=false}
+  const nn=nearest(pickLab,3);selPi=nn[0].p.i;nearCards(nn);if(open)$('pop').hidden=false}
 function nearCards(nn){$('near').innerHTML=nn.map(({p,d})=>{const[vc,vt]=verdict(d);return`<button class="nc" data-i="${p.i}" aria-pressed="${p.i===selPi}"><div class="split"><i style="background:${pickHex}"></i><i class="${p.sold?'so-o':''}" style="background:${p.hex}"></i></div>
   <div class="t"><b>${esc(p.name)}</b><span class="cd">${esc(p.code)} · RM${p.price}<br></span><span class="tag ${vc}">${vt}<span class="cd"> · ΔE ${d.toFixed(1)}</span></span></div></button>`}).join('');
   $('near').querySelectorAll('.nc').forEach(b=>b.onclick=()=>{selPi=+b.dataset.i;$('near').querySelectorAll('.nc').forEach(x=>x.setAttribute('aria-pressed',x===b))})}
