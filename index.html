@@ -316,13 +316,11 @@ td select{min-height:44px;border:2px solid var(--line);border-radius:10px;backgr
 
 <style>
 .pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
-.pt{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px;cursor:pointer}
+.pt{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px}
 .pt i{display:block;height:46px}
 .so-o{position:relative}.so-o::after{content:"SOLD OUT";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font:800 10px/1 Archivo,sans-serif;letter-spacing:.04em;color:#fff;background:#151515e0;padding:4px 7px;border-radius:99px}
 .pt span{display:block;padding:6px 8px;line-height:1.25}
 .pt small{color:var(--mute)}
-.pt input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
-.pt.ed::after{content:"ubah";position:absolute;top:4px;right:4px;font-size:11px;background:var(--ink);color:var(--bg);border-radius:6px;padding:0 5px}
 .palbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .palbar input{min-height:44px;font-size:16px;border:2px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);flex:1 1 220px}
 footer{color:var(--mute);font-size:13px}
@@ -332,7 +330,7 @@ footer{color:var(--mute);font-size:13px}
   <div class="palbar">
     <input type="search" id="q" placeholder="Search colour or code, e.g. magenta / 22111">
   </div>
-  <p class="hint" style="margin:0 0 12px">Screen colours are <b>estimates</b> from the colour names — the shop lists no hex codes. Click any card to correct it against a real can (saved in your browser). Prices &amp; stock from blast.com.my, 7 Dec 2026.</p>
+  <p class="hint" style="margin:0 0 12px">Colours sampled from the product photos on blast.com.my, so screens may differ slightly from the real can. Prices &amp; stock from blast.com.my, 7 Dec 2026.</p>
   <div class="pal" id="pal"></div></details>
 </div></section>
 
@@ -413,108 +411,108 @@ summary h2::after{content:" ▾";font-size:.6em;color:var(--mute)}details:not([o
 </style>
 <script>
 {
-const RAW=`22120|Bronze|a0703a|0|27
-22119|Silver|c0c2c4|0|27
-22118|Gold|c9a43b|0|27
-22110|Light Magenta|f3a6d2|0|25
-22117|Medium Magenta|e866b4|0|25
-22111|Full Magenta|d41f8c|0|25
-22112|Dark Magenta|a8156e|0|25
-22113|Deep Magenta|7a0f52|0|25
-22114|Light Fuschia|f7a3e0|0|25
-22115|Medium Fuschia|ee5fcb|0|25
-22116|Full Fuschia|e020b0|0|25
-22098|Dark Fuschia|b0168a|0|25
-22099|Deep Fuschia|7d1265|0|25
-22105|Light Turquoise|9fe6e0|0|25
-22106|Medium Turquoise|4fcfc6|0|25
-22108|Dark Turquoise|12948e|0|25
-22109|Deep Turquoise|0b6b67|0|25
-22100|Light Purple|c3a6e0|0|25
-22102|Full Purple|7f45b8|0|25
-22103|Dark Purple|5c2c8f|0|25
-22104|Deep Purple|3d1d63|0|25
-22094|Light Sage|cfd8bf|0|25
-22095|Medium Sage|a9b893|0|25
-22096|Full Sage|7f9168|0|25
-22085|Light Sea Green|a6dcc2|0|25
-22086|Medium Sea Green|5fbf95|0|25
-22087|Full Sea Green|2e9a6c|0|25
-22082|Light Dusty Pink|ecc9c6|0|25
-22083|Medium Dusty Pink|d9a3a0|0|25
-22084|Full Dusty Pink|bf7c7c|0|25
-22079|Light Fern|c6dea0|0|25
-22080|Medium Fern|96c264|0|25
-22081|Full Fern|5f9638|0|25
-22076|Light Salmon|fcc4ad|1|25
-22077|Medium Salmon|f99c7e|1|25
-22078|Full Salmon|ef7356|0|25
-22073|Light Marine|9fd2ee|0|25
-22074|Medium Marine|4fa9db|0|25
-22075|Full Marine|1c7bb8|0|25
-22070|Light Mint|c9f2de|0|25
-22071|Medium Mint|8fe3bd|0|25
-22072|Full Mint|4fcc98|0|25
-22065|Light Grey|d6d6d6|1|25
-22066|Medium Grey|aeaeae|0|25
-22067|Full Grey|8a8a8a|0|25
-22068|Dark Grey|5e5e5e|0|25
-22069|Deep Grey|3c3c3c|0|25
-22055|Light Emerald|8fdcae|0|25
-22057|Full Emerald|1f9e5a|0|25
-22058|Dark Emerald|137343|0|25
-22059|Deep Emerald|0b4d2d|0|25
-22050|Light Orange|ffc58a|1|25
-22051|Medium Orange|ffa24d|1|25
-22052|Full Orange|ff7a1a|0|25
-22053|Dark Orange|d95a0b|1|25
-22054|Deep Orange|a8420a|0|25
-22045|Light Coral|ffbfb3|0|25
-22046|Medium Coral|ff8f7d|0|25
-22047|Full Coral|f5604f|0|25
-22048|Dark Coral|cf3f33|0|25
-22049|Deep Coral|9c2a24|0|25
-22040|Light Indigo|a9b3e8|0|25
-22041|Medium Indigo|6f7ccc|0|25
-22043|Dark Indigo|3a3f8f|0|25
-22044|Deep Indigo|262a66|0|25
-22036|Light Blue|a6cdf5|0|25
-22037|Medium Blue|5a9be3|0|25
-22003|Full Blue|1f5fc4|0|25
-22038|Dark Blue|173f8f|0|25
-22039|Deep Blue|102a63|0|25
-22032|Light Red|f59a9a|1|25
-22032|Medium Red|ea5555|1|25
-22004|Full Red|d81e26|1|25
-22034|Dark Red|a3161c|1|25
-22035|Deep Red|6e1014|0|25
-22030|Dark Navy|1d2b55|0|25
-22031|Deep Navy|121a36|0|25
-22025|Light Golden Yellow|ffe08a|0|25
-22026|Medium Golden Yellow|ffc93d|0|25
-220277|Full Golden Yellow|f5a800|0|25
-22021|Light Yellow|fff3a0|1|25
-22022|Medium Yellow|ffe95a|0|25
-22005|Full Yellow|ffdd00|0|25
-22023|Dark Yellow|e6b800|0|25
-22024|Deep Yellow|b38a00|0|25
-22016|Light Brown|d2b08a|1|25
-22017|Medium Brown|b08356|1|25
-22018|Full Brown|8a5a2e|0|25
-22019|Dark Brown|603d1f|0|25
-22020|Deep Brown|3e2716|0|25
-22011|Light Kiwi|e2f0a0|0|25
-22012|Medium Kiwi|c8e05a|1|25
-22013|Full Kiwi|a6c62a|1|25
-22014|Dark Kiwi|7d9a1c|0|25
-22015|Deep Kiwi|566b12|0|25
-22007|Light Green|a8e6a0|0|25
-22008|Medium Green|5fcf5a|0|25
-22006|Full Green|22a32a|0|25
-22009|Dark Green|177a1e|1|25
-22010|Deep Green|0f5214|0|25
-22002|Black|111111|0|25
-22001|White|f8f8f6|0|25`;
+const RAW=`22120|Bronze|a96845|0|27
+22119|Silver|898a8d|0|27
+22118|Gold|d4a00d|0|27
+22110|Light Magenta|ffb2da|0|25
+22117|Medium Magenta|ff6aba|0|25
+22111|Full Magenta|ff00a6|0|25
+22112|Dark Magenta|b6005d|0|25
+22113|Deep Magenta|830242|0|25
+22114|Light Fuschia|fda9fe|0|25
+22115|Medium Fuschia|fe4bfe|0|25
+22116|Full Fuschia|e300de|0|25
+22098|Dark Fuschia|aa00a7|0|25
+22099|Deep Fuschia|740072|0|25
+22105|Light Turquoise|4dfff3|0|25
+22106|Medium Turquoise|44e5d8|0|25
+22108|Dark Turquoise|019e8e|0|25
+22109|Deep Turquoise|014d46|0|25
+22100|Light Purple|daadfe|0|25
+22102|Full Purple|9044d2|0|25
+22103|Dark Purple|6d4199|0|25
+22104|Deep Purple|563277|0|25
+22094|Light Sage|b0e195|0|25
+22095|Medium Sage|77b05b|0|25
+22096|Full Sage|386a20|0|25
+22085|Light Sea Green|43e4c0|0|25
+22086|Medium Sea Green|01b686|0|25
+22087|Full Sea Green|00734f|0|25
+22082|Light Dusty Pink|ffbfde|0|25
+22083|Medium Dusty Pink|ee79ac|0|25
+22084|Full Dusty Pink|914563|0|25
+22079|Light Fern|8ad5bb|0|25
+22080|Medium Fern|3f9379|0|25
+22081|Full Fern|265d4d|0|25
+22076|Light Salmon|feb6a5|1|25
+22077|Medium Salmon|fe7a5e|1|25
+22078|Full Salmon|f24d28|0|25
+22073|Light Marine|51d2e6|0|25
+22074|Medium Marine|009bad|0|25
+22075|Full Marine|016777|0|25
+22070|Light Mint|7cd099|0|25
+22071|Medium Mint|3bc373|0|25
+22072|Full Mint|00a952|0|25
+22065|Light Grey|dcdedf|1|25
+22066|Medium Grey|b4b8bb|0|25
+22067|Full Grey|9b9a9d|0|25
+22068|Dark Grey|707070|0|25
+22069|Deep Grey|4d4d4d|0|25
+22055|Light Emerald|46e6fe|0|25
+22057|Full Emerald|00a5d6|0|25
+22058|Dark Emerald|006887|0|25
+22059|Deep Emerald|01546a|0|25
+22050|Light Orange|ffca7f|1|25
+22051|Medium Orange|ffa600|1|25
+22052|Full Orange|ff7001|0|25
+22053|Dark Orange|da4900|1|25
+22054|Deep Orange|9f3c00|0|25
+22045|Light Coral|ffadb2|0|25
+22046|Medium Coral|c57577|0|25
+22047|Full Coral|a15153|0|25
+22048|Dark Coral|713a3c|0|25
+22049|Deep Coral|562d2d|0|25
+22040|Light Indigo|c0c2ff|0|25
+22041|Medium Indigo|9ca0fa|0|25
+22043|Dark Indigo|3f448b|0|25
+22044|Deep Indigo|303368|0|25
+22036|Light Blue|7ccbfe|0|25
+22037|Medium Blue|01a6fe|0|25
+22003|Full Blue|006fdb|0|25
+22038|Dark Blue|005499|0|25
+22039|Deep Blue|003b6d|0|25
+22032|Light Red|ff868b|1|25
+22032|Medium Red|ff4a55|1|25
+22004|Full Red|ff0500|1|25
+22034|Dark Red|ae0002|1|25
+22035|Deep Red|800002|0|25
+22030|Dark Navy|1f588b|0|25
+22031|Deep Navy|164068|0|25
+22025|Light Golden Yellow|ffc549|0|25
+22026|Medium Golden Yellow|ec9f01|0|25
+220277|Full Golden Yellow|b97e00|0|25
+22021|Light Yellow|ffff64|1|25
+22022|Medium Yellow|ffe900|0|25
+22005|Full Yellow|fcd301|0|25
+22023|Dark Yellow|d3a002|0|25
+22024|Deep Yellow|9a7200|0|25
+22016|Light Brown|ffbc95|1|25
+22017|Medium Brown|db8e61|1|25
+22018|Full Brown|a5633a|0|25
+22019|Dark Brown|6c3f25|0|25
+22020|Deep Brown|542d13|0|25
+22011|Light Kiwi|cfed25|0|25
+22012|Medium Kiwi|adc61e|1|25
+22013|Full Kiwi|81a201|1|25
+22014|Dark Kiwi|637c02|0|25
+22015|Deep Kiwi|465901|0|25
+22007|Light Green|bafe71|0|25
+22008|Medium Green|43d629|0|25
+22006|Full Green|01c201|0|25
+22009|Dark Green|008d00|1|25
+22010|Deep Green|004c00|0|25
+22002|Black|000000|0|25
+22001|White|ffffff|0|25`;
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -529,10 +527,9 @@ const dE=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
 const inkOn=h=>{const[r,g,b]=h2r(h);return(r*299+g*587+b*114)/1000>150?'#151515':'#fff'};
 const verdict=d=>d<6?['g','Near match']:d<14?['o','Close']:['r','Far'];
 
-let ov={};try{ov=JSON.parse(localStorage.getItem('bz-hex')||'{}')||{}}catch(e){ov={}}
-const P=RAW.trim().split('\n').map((l,i)=>{const[c,n,h,s,pr]=l.split('|');return{i,code:c,name:n,def:'#'+h,hex:ov[n]||'#'+h,sold:s==='1',price:+pr}});
+const P=RAW.trim().split('\n').map((l,i)=>{const[c,n,h,s,pr]=l.split('|');return{i,code:c,name:n,def:'#'+h,hex:'#'+h,sold:s==='1',price:+pr}});
 P.forEach(p=>p.lab=lab(p.hex));
-const saveOv=()=>{try{localStorage.setItem('bz-hex',JSON.stringify(ov))}catch(e){}};
+
 
 const cv=$('cv'),cx=cv.getContext('2d',{willReadFrequently:true});
 const base=document.createElement('canvas'),bx=base.getContext('2d',{willReadFrequently:true});
@@ -739,8 +736,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden)c
 addEventListener('resize',()=>{if(!$('menu').hidden)closeMenu()});
 
 function pal(){const q=$('q').value.trim().toLowerCase();
-  $('pal').innerHTML=P.filter(p=>!q||p.name.toLowerCase().includes(q)||p.code.includes(q)).map(p=>`<label class="pt${ov[p.name]?' ed':''}"><i class="${p.sold?'so-o':''}" style="background:${p.hex}"></i><span><b>${esc(p.name)}</b><br><small>${esc(p.code)} · RM${p.price}</small></span><input type="color" value="${p.hex}" data-i="${p.i}" aria-label="Correct ${esc(p.name)}"></label>`).join('');
-  $('pal').querySelectorAll('input').forEach(inp=>inp.onchange=()=>{const p=P[+inp.dataset.i];p.hex=inp.value;p.lab=lab(p.hex);ov[p.name]=p.hex;saveOv();pal();remap();showPick(pickHex,null,false)})}
+  $('pal').innerHTML=P.filter(p=>!q||p.name.toLowerCase().includes(q)||p.code.includes(q)).map(p=>`<div class="pt"><i class="${p.sold?'so-o':''}" style="background:${p.hex}"></i><span><b>${esc(p.name)}</b><br><small>${esc(p.code)} · RM${p.price}</small></span></div>`).join('');}
 $('q').oninput=pal;
 
 
