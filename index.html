@@ -53,8 +53,9 @@ header p{margin:6px 0 0;color:var(--mute);max-width:62ch}
 .wsize .wl{font-weight:700;font-size:14px}
 .wsize input{width:68px;min-height:40px;font-size:16px;border:2px solid var(--line);border-radius:8px;padding:0 8px;background:var(--bg);color:var(--ink);text-align:center}
 .unit button{min-height:36px;padding:0 12px}
+.cvbox.has.zoomed{min-height:0}
 .cvbox{position:relative;overflow:hidden;touch-action:pan-y;display:grid;place-items:center;min-height:300px;border-radius:10px;background:repeating-conic-gradient(light-dark(#cfcac1,#2b2b2b) 0 25%,transparent 0 50%) 0 0/22px 22px}
-#cv{display:block;max-width:100%;max-height:62vh;width:auto;height:auto;cursor:crosshair;border-radius:6px;box-shadow:0 10px 30px #0004}
+#cv{display:block;max-width:100%;max-height:calc(100svh - 40px);width:auto;height:auto;cursor:crosshair;border-radius:6px;box-shadow:0 10px 30px #0004}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 .seg{display:inline-flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
 .seg button{border:0;border-radius:0;min-height:40px}
@@ -85,6 +86,7 @@ header p{margin:6px 0 0;color:var(--mute);max-width:62ch}
     <div class="shead" id="s5"><span class="sn">4</span><b>Pick your colours</b><span class="hint">Auto Pick, or tap the image</span><div class="zbar" id="zbar" hidden><button id="zOut" aria-label="Zoom out">−</button><span id="zr">100%</span><button id="zIn" aria-label="Zoom in">+</button><button id="zFit" aria-label="Reset zoom" style="font-size:13px">Fit</button></div></div>
     <div class="cvbox" id="cvbox"><div class="ph" id="ph"><b>Your wall shows up here</b><span>Follow steps 1–3 to put your design on the wall. Drag or paste an image anywhere on the page to fill step 1.</span><button id="trySample">Try a sample design</button></div><div class="cvwrap" id="cvwrap" hidden>
       <canvas id="cv" width="10" height="10" aria-label="Design on the wall. Click to pick a colour."></canvas>
+    </div><div class="ovl" id="ovl" hidden>
       <div id="apins"></div>
       <div class="pin" id="pin" hidden></div>
       <div class="loupe" id="loupe" hidden></div>
@@ -172,6 +174,7 @@ h2{font-size:clamp(22px,3vw,30px);margin-bottom:12px}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;margin-top:4px}
 .g{background:#1f9e5a;color:#fff}.o{background:#ffc93d;color:#151515}.r{background:#cf3f33;color:#fff}
 .pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.ovl{position:absolute;pointer-events:none;z-index:3}.ovl .apin,.ovl .pin{pointer-events:auto}
 body{touch-action:manipulation}
 .cvwrap{transform-origin:50% 50%}
 .cvbox.zoomed{touch-action:none;cursor:grab}
@@ -349,7 +352,7 @@ summary h2::after{content:" ▾";font-size:.6em;color:var(--mute)}details:not([o
  .work{gap:12px}
  .stage{padding:8px;border-radius:12px}
  .cvbox{min-height:0;background:none}
- #cv{max-height:48vh}
+ #cv{max-height:calc(100svh - 24px)}
  .apin{width:18px;height:18px;font-size:10px;line-height:14px}
  .pop{margin-top:12px;padding:10px;border-radius:12px}
  .pop::before{left:24px}
@@ -546,12 +549,16 @@ $('kL').onclick=()=>setK(+$('k').value-1);$('kR').onclick=()=>setK(+$('k').value
  k.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<Math.abs(e.deltaX))return;e.preventDefault();setK(+$('k').value+(e.deltaY>0?1:-1))},{passive:false});
  k.tabIndex=0;k.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();setK(+$('k').value+1)}if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();setK(+$('k').value-1)}})}
 
-const nearest=(l,n=1)=>P.map(p=>({p,d:dE(l,p.lab)})).sort((a,b)=>a.d-b.d).slice(0,n);
+// metallics (Gold, Silver, Bronze) are special, unmixable finishes: only pick them when nothing else is close
+const MET=new Set(['22118','22119','22120']);
+// a red family may also use Salmon (a red-orange mix); yellow and blue stay strict
+const TAGS={Red:['Red','Salmon'],Yellow:['Yellow'],Blue:['Blue']};
+const nearest=(l,n=1,tag)=>P.filter(p=>!tag||TAGS[tag].some(t=>p.name.split(' ').includes(t))).map(p=>({p,d:dE(l,p.lab),s:dE(l,p.lab)+(MET.has(p.code)?18:0)})).sort((a,b)=>a.s-b.s).slice(0,n);
 
 function loadSrc(src,note){const im=new Image();im.onload=()=>{
   const s=Math.min(1,1400/Math.max(im.width,im.height));base.width=cv.width=Math.max(1,Math.round(im.width*s));base.height=cv.height=Math.max(1,Math.round(im.height*s));
   bx.clearRect(0,0,base.width,base.height);bx.drawImage(im,0,0,base.width,base.height);orig=bx.getImageData(0,0,base.width,base.height);
-  resetState();$('ph').hidden=true;$('cvwrap').hidden=false;$('zbar').hidden=false;resetZ();setView('o');aspectNote();if(note)note()};im.src=src}
+  resetState();$('ph').hidden=true;$('cvwrap').hidden=false;$('cvbox').classList.add('has');$('zbar').hidden=false;resetZ();setView('o');aspectNote();if(note)note()};im.src=src}
 
 function aspectNote(){if(!orig)return;const a=orig.width/orig.height,w=+$('ww').value||1,h=+$('wh').value||1;
   $('aspect').innerHTML=`Design ratio ${a.toFixed(2)} · wall ${(w/h).toFixed(2)}${Math.abs(a-w/h)>0.05?' <button id="fit">Match design ratio</button>':''}`;
@@ -563,7 +570,7 @@ function run(){if(!orig)return;gone=[];if(edit&&edit.t==='a')endEdit();
   const oc=document.createElement('canvas');oc.width=w;oc.height=h;const o=oc.getContext('2d');o.imageSmoothingEnabled=false;o.drawImage(base,0,0,w,h);
   const d=o.getImageData(0,0,w,h).data;totalPx=w*h;const L=[],C=[],IX=[];
   for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;const l=rgb2lab(d[i],d[i+1],d[i+2]);if(bg&&dE(l,bg.lab)<12)continue;L.push(l[0],l[1],l[2]);C.push(d[i],d[i+1],d[i+2]);IX.push(i/4)}
-  const n=L.length/3,k=Math.min(+$('k').value,n);clusters=[];if(!n){render();return}
+  const n=L.length/3;let k=Math.min(+$('k').value,n);clusters=[];if(!n){render();return}
   const K0=Math.min(n,Math.max(k*3,24));
   const r=rnd(7),cen=[],dist=new Float64Array(n).fill(Infinity);let j0=Math.floor(r()*n);cen.push([L[j0*3],L[j0*3+1],L[j0*3+2]]);
   while(cen.length<K0){const c=cen[cen.length-1];let sum=0;for(let i=0;i<n;i++){const v=(L[i*3]-c[0])**2+(L[i*3+1]-c[1])**2+(L[i*3+2]-c[2])**2;if(v<dist[i])dist[i]=v;sum+=dist[i]}
@@ -573,24 +580,54 @@ function run(){if(!orig)return;gone=[];if(edit&&edit.t==='a')endEdit();
     for(let i=0;i<n;i++){let b=0,bd=Infinity;for(let c=0;c<cen.length;c++){const v=(L[i*3]-cen[c][0])**2+(L[i*3+1]-cen[c][1])**2+(L[i*3+2]-cen[c][2])**2;if(v<bd){bd=v;b=c}}asg[i]=b;const q=S[b];q[0]+=L[i*3];q[1]+=L[i*3+1];q[2]+=L[i*3+2];q[3]++}
     cen.forEach((c,x)=>{const q=S[x];if(q[3]){c[0]=q[0]/q[3];c[1]=q[1]/q[3];c[2]=q[2]/q[3]}})}
   // group stats
-  let G=cen.map(c=>({lab:c.slice(),n:0,rgb:[0,0,0],rep:[Infinity,0]}));
+  let G=cen.map(c=>({lab:c.slice(),n:0,in:0,rgb:[0,0,0],rep:[Infinity,0]}));
+  const grid=new Int16Array(w*h).fill(-1);for(let i=0;i<n;i++)grid[IX[i]]=asg[i];
+  for(let i=0;i<n;i++){const p=IX[i],x=p%w,c=asg[i];if(x+1<w&&p+w<w*h&&grid[p+1]===c&&grid[p+w]===c&&(x>0?grid[p-1]===c:true)&&(p>=w?grid[p-w]===c:true))G[c].in++}
   for(let i=0;i<n;i++){const g=G[asg[i]];g.n++;g.rgb[0]+=C[i*3];g.rgb[1]+=C[i*3+1];g.rgb[2]+=C[i*3+2];const v=(L[i*3]-g.lab[0])**2+(L[i*3+1]-g.lab[1])**2+(L[i*3+2]-g.lab[2])**2;if(v<g.rep[0])g.rep=[v,IX[i]]}
   G=G.filter(g=>g.n>0);
-  const join=(a,b)=>{const t=a.n+b.n;return{lab:a.lab.map((v,i)=>(v*a.n+b.lab[i]*b.n)/t),n:t,rgb:a.rgb.map((v,i)=>v+b.rgb[i]),rep:a.n>=b.n?a.rep:b.rep}};
+  const join=(a,b)=>{const t=a.n+b.n;return{lab:a.lab.map((v,i)=>(v*a.n+b.lab[i]*b.n)/t),n:t,in:(a.in||0)+(b.in||0),rgb:a.rgb.map((v,i)=>v+b.rgb[i]),rep:a.n>=b.n?a.rep:b.rep}};
   // fold specks (<0.1%) into nearest group, then merge the closest colours until k remain — keeps small but distinct colours like red
   const tiny=n*0.001;for(let x=G.length-1;x>=0&&G.length>k;x--){if(G[x].n<tiny){let bi=-1,bd=Infinity;G.forEach((g,y)=>{if(y!==x&&g.n>=tiny){const q=dE(g.lab,G[x].lab);if(q<bd){bd=q;bi=y}}});if(bi>=0){G[bi]=join(G[bi],G[x]);G.splice(x,1)}}}
-  // pick k colours that are as far apart as possible (largest first, then the most different, weighted lightly by size), then fold the rest into their nearest pick
   // blends (anti-aliased edges between two picked colours) sit on the line between them, so distance to those lines counts too
   const segD=(p,a,b)=>{const ab=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],ap=[p[0]-a[0],p[1]-a[1],p[2]-a[2]],L2=ab[0]**2+ab[1]**2+ab[2]**2;const t=L2?Math.max(0,Math.min(1,(ap[0]*ab[0]+ap[1]*ab[1]+ap[2]*ab[2])/L2)):0;return Math.hypot(ap[0]-t*ab[0],ap[1]-t*ab[1],ap[2]-t*ab[2])};
-  if(G.length>k){const N=n,sel=[G.reduce((m,g,i)=>g.n>G[m].n?i:m,0)];
-    while(sel.length<k){let bi=-1,bs=-1;G.forEach((g,i)=>{if(sel.includes(i))return;let md=Math.min(...sel.map(j=>dE(g.lab,G[j].lab)));for(let x=0;x<sel.length;x++)for(let y=x+1;y<sel.length;y++)md=Math.min(md,segD(g.lab,G[sel[x]].lab,G[sel[y]].lab));const sc=md*Math.pow(g.n/N,0.1);if(sc>bs){bs=sc;bi=i}});if(bi<0)break;sel.push(bi)}
-    const S=sel.map(i=>({...G[i],rgb:G[i].rgb.slice()})),core=sel.map(i=>G[i].lab);
-    G.forEach((g,i)=>{if(sel.includes(i))return;let bj=0,bd=Infinity;core.forEach((c,j)=>{const q=dE(g.lab,c);if(q<bd){bd=q;bj=j}});const t=S[bj];S[bj]={...join(t,g),lab:t.lab,rep:t.rep}});
+  if(G.length>k){const N=n,idx=G.map((_,i)=>i).sort((x,y)=>G[y].n-G[x].n);
+    // 1) group into colour families: same hue & chroma, any lightness (tones). Neutrals (white/grey/black) split by lightness.
+    const ach=p=>Math.hypot(p[1],p[2])<10,fd=(p,q)=>Math.hypot((p[0]-q[0])*(ach(p)&&ach(q)?0.8:0.35),p[1]-q[1],p[2]-q[2]);
+    let F=idx.map(i=>({m:[i],lab:G[i].lab.slice(),n:G[i].n,rep:i}));
+    for(;;){let ba=-1,bb=-1,bd=22;for(let x=0;x<F.length;x++)for(let y=x+1;y<F.length;y++){const q=fd(F[x].lab,F[y].lab);if(q<bd){bd=q;ba=x;bb=y}}
+      if(ba<0)break;const A=F[ba],B=F[bb],t=A.n+B.n;A.lab=A.lab.map((v,i)=>(v*A.n+B.lab[i]*B.n)/t);A.n=t;A.m=A.m.concat(B.m);if(G[B.rep].n>G[A.rep].n)A.rep=B.rep;F.splice(bb,1)}
+    F.sort((x,y)=>y.n-x.n);
+    // edge blends between two bigger families (e.g. brown between orange and black) are not their own colour
+    F.forEach(f=>f.inr=f.m.reduce((s,i)=>s+G[i].in,0)/f.n);
+    F=F.filter((f,i)=>{if(f.n>=N*0.03||f.inr>0.12)return true;for(let x=0;x<i;x++)for(let y=x+1;y<i;y++)if(segD(G[f.rep].lab,G[F[x].rep].lab,G[F[y].rep].lab)<10)return false;return true});
+    // 2) one colour per family first, so no distinct colour is left out
+    // primaries first: the biggest red, yellow and blue families take the first numbers, together with big black/white areas (outlines, fills)
+    const hueOf=p=>(Math.atan2(p[2],p[1])*180/Math.PI+360)%360,PRI=[['Red',15,50,40,0],['Yellow',80,105,45,65],['Blue',245,310,35,0]];
+    // strict: only strong, saturated reds/yellows/blues count as primaries (salmon, coral, pastel pinks do not)
+    const ptag=new Map(),gtag={};let prim=PRI.map(([t,lo,hi,cmin,lmin])=>{const i=F.findIndex(f=>{const l=G[f.rep].lab,hh=hueOf(l);return Math.hypot(l[1],l[2])>cmin&&l[0]>=lmin&&hh>=lo&&hh<=hi});if(i>=0){ptag.set(F[i],t);F[i].m.forEach(g=>gtag[g]=t)}return i}).filter(i=>i>=0);
+    const neu=F.map((f,i)=>i).filter(i=>ach(F[i].lab)&&F[i].n>=N*0.1);let tier=[...prim,...neu];
+    // red, yellow, blue and big black/white can't be swapped for another can, so they are never dropped: use more numbers if needed
+    if(tier.length>k){k=tier.length;setK(k)}
+    F=[...tier.map(i=>F[i]),...F.filter((_,i)=>!tier.includes(i))];
+    let fam=F;if(fam.length>k){const pick=tier.length?tier.map((_,i)=>i):[0];while(pick.length<k){let bi=-1,bs=-1;fam.forEach((f,i)=>{if(pick.includes(i))return;const sc=Math.min(...pick.map(j=>fd(f.lab,fam[j].lab)))*Math.pow(f.n/N,0.15);if(sc>bs){bs=sc;bi=i}});pick.push(bi)}fam=pick.map(i=>fam[i])}
+    const sel=fam.map(f=>f.rep),pool=new Set(fam.flatMap(f=>f.m));
+    // 3) spare numbers go to the most different tones inside those families
+    while(sel.length<k){let bi=-1,bs=-1,bm=0;pool.forEach(i=>{if(sel.includes(i)||G[i].n<N*0.003)return;const g=G[i];let md=Math.min(...sel.map(j=>dE(g.lab,G[j].lab)));
+        for(let x=0;x<sel.length;x++)for(let y=x+1;y<sel.length;y++)md=Math.min(md,segD(g.lab,G[sel[x]].lab,G[sel[y]].lab));const sc=md*Math.pow(g.n/N,0.15);if(sc>bs){bs=sc;bi=i;bm=md}});
+      if(bi<0||bm<8)break;sel.push(bi)}
+    const S=sel.map(i=>({...G[i],rgb:G[i].rgb.slice(),pri:gtag[i]})),core=sel.map(i=>G[i].lab);
+    G.forEach((g,i)=>{if(sel.includes(i))return;let bj=0,bd=Infinity;core.forEach((c,j)=>{const q=dE(g.lab,c);if(q<bd){bd=q;bj=j}});const t=S[bj];S[bj]={...join(t,g),lab:t.lab,rep:t.rep,pri:t.pri}});
     G=S}
-  clusters=G.map(g=>({lab:g.lab,n:g.n,pos:{x:(g.rep[1]%w+.5)/w,y:(Math.floor(g.rep[1]/w)+.5)/h},hex:r2h(g.rgb.map(v=>v/g.n))}));
+  clusters=G.map(g=>({lab:g.lab,n:g.n,pri:g.pri,pos:{x:(g.rep[1]%w+.5)/w,y:(Math.floor(g.rep[1]/w)+.5)/h},hex:r2h(g.rgb.map(v=>v/g.n))}));
   remap();}
 
-function remap(){clusters.forEach(c=>{if(!c.manual)c.pi=nearest(c.lab)[0].p.i});render();if(view==='b')drawPreview()}
+function remap(){
+  // biggest colours choose first; a later colour whose best can is already taken moves to its next-best free can if that is still close, otherwise it joins the colour using that can
+  const used=new Map();clusters.filter(c=>c.manual).forEach(c=>used.set(c.pi,c));
+  clusters.filter(c=>!c.manual).sort((a,b)=>b.n-a.n).forEach(c=>{const opts=c.pri?nearest(c.lab,6,c.pri):nearest(c.lab,6);const best=opts[0];
+    const free=opts.find(o=>!used.has(o.p.i)&&o.d<=best.d+10);if(free){c.pi=free.p.i;used.set(c.pi,c)}else{const o=used.get(best.p.i);c.pi=best.p.i;c.dup=o}});
+  clusters.filter(c=>c.dup).forEach(c=>{const o=c.dup,t=o.n+c.n;o.lab=o.lab.map((v,i)=>(v*o.n+c.lab[i]*c.n)/t);o.n=t;gone=gone.filter(g=>g!==c.lab)});
+  clusters=clusters.filter(c=>!c.dup);render();if(view==='b')drawPreview()}
 
 const qty=r=>Math.max(1,r.cans+(buy[r.key]||0));
 function listTot(R){if(!$('lc'))return;const c=R.reduce((s,r)=>s+qty(r),0);$('lc').textContent=c+' can'+(c>1?'s':'');$('lp').textContent='RM'+R.reduce((s,r)=>s+qty(r)*r.p.price,0).toFixed(2)}
@@ -667,7 +704,7 @@ function nearCards(nn){$('near').innerHTML=nn.map(({p,d})=>{const[vc,vt]=verdict
 const withSel=(l,pi)=>{const nn=nearest(l,3);return nn.some(o=>o.p.i===pi)?nn:[{p:P[pi],d:dE(l,P[pi].lab)},...nearest(l,2)]};
 function numbers(){const cs=clusters.slice().sort((a,b)=>b.n-a.n);cs.forEach((c,j)=>c.num=j+1);man.forEach((x,j)=>x.num=cs.length+j+1)}
 function addLabel(){const n=edit?(edit.t==='a'?clusters[edit.x]:man.find(x=>x.id===edit.id))?.num:null;
-  $('addMan').textContent=n?`Update #${n}`:'Add to list';$('manArea').disabled=!!(edit&&edit.t==='a');$('delMan').hidden=!(edit&&edit.t==='m')}
+  $('addMan').textContent=n?`Update #${n}`:'Add to list';$('manArea').disabled=!!(edit&&edit.t==='a');$('delMan').hidden=!edit}
 function endEdit(){edit=null;addLabel();pins()}
 function editAuto(x){const c=clusters[x];edit={t:'a',x};showPick(c.hex,c.pos);selPi=c.pi;nearCards(withSel(c.lab,c.pi));$('manArea').value=+toU(c.n/totalPx*wallA()).toFixed(2);addLabel();pins();chips()}
 function editMan(id){const m=man.find(x=>x.id===id);if(!m)return;edit={t:'m',id};showPick(m.hex,m.pos);selPi=m.pi;nearCards(withSel(lab(m.hex),m.pi));$('manArea').value=+toU(m.area).toFixed(2);addLabel();pins();chips()}
@@ -714,7 +751,7 @@ $('addMan').onclick=()=>{
   else if(edit&&edit.t==='m'){const m=man.find(x=>x.id===edit.id);if(m){m.pi=selPi;m.hex=pickHex;m.area=fromU(+$('manArea').value||1);m.pos=pinPos}}
   else man.push({id:++manId,pi:selPi,area:fromU(+$('manArea').value||1),hex:pickHex,pos:pinPos});
   closePop();markDirty();render();if(view==='b')drawPreview();commit()};
-$('delMan').onclick=()=>{if(edit&&edit.t==='m'){const id=edit.id;man=man.filter(x=>x.id!==id)}closePop();markDirty();render();commit()};
+$('delMan').onclick=()=>{if(edit&&edit.t==='m'){const id=edit.id;man=man.filter(x=>x.id!==id)}else if(edit&&edit.t==='a'){const c=clusters[edit.x];if(c){gone.push(c.lab);clusters.splice(edit.x,1)}}closePop();markDirty();render();if(view==='b')drawPreview();commit()};
 
 let mTarget=null;
 function fillMenu(){const q=$('mq').value.trim().toLowerCase(),cur=mTarget?+mTarget.dataset.pi:-1;
@@ -766,8 +803,11 @@ function steps(){const has=!!pend,up=!!orig,pk=nPick()>0;
   const now=!has?0:!wall?1:!upd?2:!pk?3:(!counted||dirty)?4:-1;
   ['s1','s2','s4','s5','s6'].forEach((id,i)=>{const li=$(id);li.classList.toggle('done',st[i]);li.classList.toggle('now',i===now)})}
 let Z=1,TX=0,TY=0,panned=false;
-function clampT(){const w=$('cvwrap'),mx=(Z-1)*w.offsetWidth/2,my=(Z-1)*w.offsetHeight/2;TX=Math.max(-mx,Math.min(mx,TX));TY=Math.max(-my,Math.min(my,TY))}
-function applyZ(){const w=$('cvwrap');clampT();w.style.transform=Z===1?'':`translate(${TX}px,${TY}px) scale(${Z})`;w.style.setProperty('--iz',1/Z);$('cvbox').classList.toggle('zoomed',Z>1);$('zr').textContent=Math.round(Z*100)+'%'}
+function clampT(){const w=$('cvwrap'),b=$('cvbox'),mx=Math.max(0,(Z*w.offsetWidth-b.clientWidth)/2),my=Math.max(0,(Z*w.offsetHeight-b.clientHeight)/2);TX=Math.max(-mx,Math.min(mx,TX));TY=Math.max(-my,Math.min(my,TY))}
+function applyZ(){const w=$('cvwrap'),bx=$('cvbox'),h0=bx.clientHeight;bx.classList.toggle('zoomed',Z>1);bx.style.height=Z>1?Math.max(w.offsetHeight,Math.min(innerHeight-40,Z*w.offsetHeight))+'px':'';const dh=bx.clientHeight-h0;if(dh&&Z>1)TY-=dh/2;clampT();w.style.transform=Z===1?'':`translate(${TX}px,${TY}px) scale(${Z})`;$('cvbox').classList.toggle('zoomed',Z>1);$('zr').textContent=Math.round(Z*100)+'%';placeOvl()}
+// pins live in an unscaled layer laid over the zoomed image, so they are drawn at screen resolution and never blur
+function placeOvl(){const w=$('cvwrap'),o=$('ovl');if(w.hidden){o.hidden=true;return}o.hidden=false;const ww=w.offsetWidth,wh=w.offsetHeight,cx=w.offsetLeft+ww/2+TX,cy=w.offsetTop+wh/2+TY;
+  o.style.left=cx-Z*ww/2+'px';o.style.top=cy-Z*wh/2+'px';o.style.width=Z*ww+'px';o.style.height=Z*wh+'px'}
 function zoomTo(nz,px,py){nz=Math.max(1,Math.min(8,nz));const w=$('cvwrap'),b=$('cvbox').getBoundingClientRect();
   const cx=b.left+w.offsetLeft+w.offsetWidth/2,cy=b.top+w.offsetTop+w.offsetHeight/2;if(px==null){px=cx;py=cy}
   const ux=(px-cx-TX)/Z,uy=(py-cy-TY)/Z;Z=nz;TX=px-cx-Z*ux;TY=py-cy-Z*uy;if(Z===1){TX=TY=0}applyZ()}
